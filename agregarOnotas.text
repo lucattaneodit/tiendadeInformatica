@@ -1,0 +1,43 @@
+agregar footer 
+me quede en el php de registro que no funciona 
+la barra de navegacion negra tiene que quedar negra cuando bajas con el mouse tiene que ver con sticky
+
+registro: no se ven las fotos del background
+
+
+
+
+
+
+
+<?php
+// Mantenemos tu estructura inicial exacta (La que no se toca)
+mysqli_report(MYSQLI_REPORT_OFF);
+ 
+include('../bd/conexion.php');
+ 
+$conexion = @mysqli_connect($servidor, $usuario, $contrasenha, $bd) or die("problemas en la connexión");
+
+// Aquí continúa tu lógica normal de procesamiento
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $nombre = $_POST['nombre'];
+    $descripcion = $_POST['descripcion'];
+    $cantidad_ingresada = (int)$_POST['cantidad'];
+    
+    // 1. Buscamos el stock actual en la base de datos
+    $sql = "SELECT cantidad FROM productos WHERE nombre = '$nombre' AND descripcion = '$descripcion'";
+    $resultado = mysqli_query($conexion, $sql);
+
+    if (mysqli_num_rows($resultado) > 0) {
+        $fila = mysqli_fetch_assoc($resultado);
+        $stock_anterior = (int)$fila['cantidad'];
+        $stock_total = $stock_anterior + $cantidad_ingresada;
+
+        echo "Stock actual: " . $stock_total;
+    } else {
+        echo "Producto nuevo.";
+    }
+    
+    mysqli_close($conexion);
+}
+?>

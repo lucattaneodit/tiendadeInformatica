@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de productos | TechStore</title>
+ 
+</head>
+
+<style>
+    /* --- Estilos Globales --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background-color: #f4f4f4; color: #333; }
+
+    /* --- Barra de Navegación --- */
+    .navbar {
+        display: flex; justify-content: space-between; align-items: center;
+        background-color: #000; padding: 1rem 5%; border-bottom: 3px solid #ffcc00;
+    }
+    .logo { color: #ffcc00; font-weight: bold; font-size: 1.5rem; }
+    .nav-links { list-style: none; display: flex; gap: 25px; }
+    .nav-links a { color: #fff; text-decoration: none; transition: 0.3s; }
+    .nav-links a:hover { color: #ffcc00; }
+
+    /* --- Slider --- */
+    .slider { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; }
+    .slide { position: absolute; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1s ease-in-out; }
+    
+    /* Rutas ajustadas para estar en la carpeta /formularios */
+    .slide:nth-child(1) { background-image: url('../img/1.jpg'); opacity: 1; }
+    .slide:nth-child(2) { background-image: url('../img/2.jpg'); }
+    .slide:nth-child(3) { background-image: url('../img/3.jpg'); }
+
+    /* --- Contenedor --- */
+    .container { 
+        max-width: 500px; margin: 80px auto; background: #fff; padding: 30px; 
+        border-radius: 8px; border-top: 5px solid #ffcc00; box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    h2 { text-align: center; color: #000; margin-bottom: 20px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-weight: bold; margin-bottom: 5px; }
+    input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    input:focus { outline: none; border: 2px solid #ffcc00; }
+    button { 
+        width: 100%; padding: 12px; background-color: #000; color: #ffcc00; 
+        border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 16px; margin-top: 10px;
+    }
+    button:hover { background-color: #222; }
+</style>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">TechStore</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="registro.html">Registro de Productos</a></li>
+                <li><a href="actualizar.html">Actualizar Precios</a></li>
+                <li><a href="consultar.html">Consultar Productos</a></li>
+                <li><a href="bajaproducto.html">Dar de Baja</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="slider">
+            <div class="slide active"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+        </div>
+
+        <section class="container">
+            <h2>Consultar Producto</h2>
+            <form action="../php/consultarPrecio.php" method="POST">
+                <div class="form-group">
+                    <label for="codigo">Código del producto:</label>
+                    <input type="number" id="codigo" name="id_codi" placeholder="Ej: 1" required>
+                </div>
+                <button type="submit">Consultar</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        // Lógica del Slider de 3 imágenes
+        let slides = document.querySelectorAll('.slide');
+        let current = 0;
+        slides[0].style.opacity = 1;
+
+        function nextSlide() {
+            slides[current].style.opacity = 0;
+            current = (current + 1) % slides.length;
+            slides[current].style.opacity = 1;
+        }
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+</html>
