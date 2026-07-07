@@ -59,34 +59,3 @@ MySQL (Base de datos)
 Servidor
 Apache (recomendado) / XAMPP / WAMP / MAMP
 
-📁 Estructura del Proyecto
-text
-TechStore/
-├── index.html                     # Página principal
-├── formularios/
-│   ├── registro.html              # Formulario de registro
-│   ├── consultar.html             # Formulario de consulta
-│   ├── actualizar.html            # Formulario de actualización
-│   └── bajaproducto.html          # Formulario de baja
-├── php/
-│   ├── insertarProducto.php       # Lógica de inserción/edición
-│   ├── consultarPrecio.php        # Lógica de consulta
-│   ├── actualizarPrecio.php       # Lógica de actualización
-│   └── bajaProducto.php           # Lógica de eliminación
-├── bd/
-│   ├── conexion.php               # Configuración de conexión
-│   └── variables.php              # Variables de conexión
-├── css/
-│   └── style.css                  # Estilos personalizados
-├── js/
-│   └── script.js                  # JavaScript del slider
-└── img/                           # Imágenes del slider
-    ├── 1.jpg
-    ├── 2.jpg
-    ├── 3.jpg
-    ├── 4.jpg
-    ├── 5.jpg
-    ├── A1.jpg
-    ├── A2.jpg
-    ├── A3.jpg
-    └── A4.jpg
